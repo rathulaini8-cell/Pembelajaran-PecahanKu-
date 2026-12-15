@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PecahanKu – Belajar Pecahan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <button class="brand" data-view="beranda"><span class="logo" aria-hidden="true">¾</span>PecahanKu</button>
+  <nav id="menu" aria-label="Menu utama">
+    <button data-view="beranda" class="on">Beranda</button>
+    <button data-view="materi">Materi</button>
+    <button data-view="latihan">Latihan</button>
+    <button data-view="game">Permainan</button>
+    <button data-view="kamus">Kamus</button>
+  </nav>
+  <span class="stars" title="Bintang saya">★ <b id="starTotal">0</b></span>
+</header>
+
+<main>
+<!-- BERANDA -->
+<section id="beranda" class="view on">
+  <div class="hero">
+    <div>
+      <h1>Halo, Teman! Yuk Belajar Pecahan!</h1>
+      <p>Belajar matematika jadi mudah dan seru.</p>
+      <button class="btn orange big" data-go="materi:0">▶ Mulai Belajar</button>
+    </div>
+    <div id="heroPie" class="heroPie" aria-label="Pizza tiga per empat"></div>
+  </div>
+  <h2>Pilih Materi</h2>
+  <div class="cards" id="homeCards"></div>
+  <div class="strip">
+    <span>★ Bintang saya: <b id="starHome">0</b> &nbsp; 🏅 Lencana: <b id="badgeHome">0</b></span>
+    <span><button class="btn orange" data-view="game">Main Game</button> <button class="btn blue" data-go="latihan:quiz">Kuis</button></span>
+  </div>
+</section>
+
+<!-- MATERI -->
+<section id="materi" class="view">
+  <div class="crumb">Beranda › Materi › <b id="crumbTitle"></b></div>
+  <div class="layout">
+    <aside class="side">
+      <b>Daftar Materi</b>
+      <div id="sideList"></div>
+      <b>Progres belajar</b>
+      <div class="bar"><i id="progBar"></i></div>
+      <div class="pct" id="progPct">0%</div>
+    </aside>
+    <article class="panel">
+      <h2 id="mTitle"></h2>
+      <div class="goal" id="mGoal"></div>
+      <div class="explain">
+        <div class="vis" id="mVis"></div>
+        <div id="mText"></div>
+      </div>
+      <p class="eg" id="mEg"></p>
+      <div class="sum" id="mSum"></div>
+      <div class="pager">
+        <button class="btn grey" id="prevBtn">◀ Sebelumnya</button>
+        <button class="btn orange" id="toLatihan">Latihan Soal ▶</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- LATIHAN -->
+<section id="latihan" class="view">
+  <div id="pickTopic" class="panel">
+    <h2>Latihan &amp; Kuis</h2>
+    <p>Pilih topik. Setiap sesi berisi 10 soal. Jawaban benar mendapat 10 bintang.</p>
+    <div id="topicBtns" class="topicBtns"></div>
+  </div>
+  <div id="quizArea" hidden>
+    <div class="qhead">
+      <div class="t"><span id="qName"></span><span id="qNo"></span><span>★ <b id="qStars">0</b></span></div>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+    <div class="panel qbox">
+      <h3 id="qText"></h3>
+      <div class="qvis" id="qVis"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="fb" id="qFb" role="status"></div>
+      <div class="qacts">
+        <button class="btn yellow" id="hintBtn">Petunjuk</button>
+        <button class="btn blue" id="checkBtn">Periksa</button>
+        <button class="btn orange" id="nextBtn" disabled>Soal Berikutnya ▶</button>
+      </div>
+    </div>
+  </div>
+  <div id="resultArea" class="panel" hidden></div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="view">
+  <div class="panel center">
+    <h2>Susun Pecahan</h2>
+    <p>Klik potongan pizza sampai warnanya sama dengan pecahan yang diminta.</p>
+    <div class="target" id="gTarget"></div>
+    <div id="gPie" class="gPie"></div>
+    <div class="fb" id="gFb" role="status"></div>
+    <div class="qacts" style="justify-content:center">
+      <button class="btn blue" id="gCheck">Periksa</button>
+      <button class="btn orange" id="gNext">Soal Baru</button>
+    </div>
+  </div>
+</section>
+
+<!-- KAMUS -->
+<section id="kamus" class="view">
+  <div class="panel">
+    <h2>Kamus Istilah</h2>
+    <input id="kSearch" type="search" placeholder="Cari istilah, misalnya: penyebut" aria-label="Cari istilah">
+    <dl id="kList"></dl>
+  </div>
+</section>
+</main>
+
+<footer class="foot">Tentang &nbsp;|&nbsp; Untuk Guru &amp; Orang Tua &nbsp;|&nbsp; Bantuan &nbsp;|&nbsp; © PecahanKu</footer>
+<script src="script.js"></script>
+</body>
+</html>
